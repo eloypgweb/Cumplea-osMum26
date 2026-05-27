@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz cumpleaños mamá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sky-sheen"></div>
+  <div id="starfield" aria-hidden="true"></div>
+
+  <main id="app" class="app">
+    <section class="screen landing-screen is-active" id="landingScreen" aria-label="Pantalla inicial">
+      <div class="landing-card">
+        <p class="eyebrow">Un regalo para una mamá muy especial</p>
+        <h1>Feliz cumpleaños mamá ❤️</h1>
+        <p class="subtitle">Hoy tienes una pequeña sorpresa interactiva</p>
+        <button class="primary-btn" id="startBtn">Empezar</button>
+        <p class="hint">Explora el mapa y descubre tus vales escondidos</p>
+      </div>
+    </section>
+
+    <section class="screen map-screen" id="mapScreen" aria-label="Mapa interactivo" aria-hidden="true">
+      <header class="map-header">
+        <div>
+          <p class="eyebrow">Tu mapa de regalos</p>
+          <h2>Un pequeño camino de sorpresas</h2>
+        </div>
+        <button class="ghost-btn" id="audioToggle" type="button" aria-pressed="false">Activar música</button>
+      </header>
+
+      <div class="map-stage">
+        <div class="map-glow map-glow-a"></div>
+        <div class="map-glow map-glow-b"></div>
+        <svg class="path-lines" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+          <path class="path-progress" d="M150 150 C 260 100, 330 200, 430 190 S 630 150, 720 250 S 840 390, 865 520" />
+          <path d="M150 150 C 260 100, 330 200, 430 190 S 630 150, 720 250 S 840 390, 865 520" />
+          <path d="M430 190 C 470 250, 530 300, 600 340" />
+          <path d="M600 340 C 650 380, 700 460, 865 520" />
+          <path d="M320 430 C 430 420, 520 390, 600 340" class="secondary" />
+        </svg>
+
+        <div class="node node-cine reveal" style="--x: 16%; --y: 23%; --delay: 0s;" data-title="🎬 Cine" data-message="Vale por una noche de cine contigo 🍿">
+          <button class="node-btn" type="button" aria-label="Abrir regalo de cine">🎬</button>
+          <span class="node-label">Cine</span>
+        </div>
+
+        <div class="node node-mobile reveal" style="--x: 38%; --y: 34%; --delay: 0.08s;" data-title="📱 Regalo móvil" data-message="Vale por una funda nueva para tu móvil (elegida por ti)">
+          <button class="node-btn" type="button" aria-label="Abrir regalo móvil">📱</button>
+          <span class="node-label">Regalo móvil</span>
+        </div>
+
+        <div class="node node-screen reveal" style="--x: 58%; --y: 48%; --delay: 0.16s;" data-title="🛡️ Protector" data-message="Vale por un protector de pantalla nuevo">
+          <button class="node-btn" type="button" aria-label="Abrir regalo protector">🛡️</button>
+          <span class="node-label">Protector</span>
+        </div>
+
+        <div class="node node-coffee reveal" style="--x: 42%; --y: 67%; --delay: 0.24s;" data-title="☕ Plan juntos" data-message="Vale por un café o merienda juntos ❤️">
+          <button class="node-btn" type="button" aria-label="Abrir plan juntos">☕</button>
+          <span class="node-label">Plan juntos</span>
+        </div>
+
+        <div class="node node-final reveal final-node" style="--x: 82%; --y: 74%; --delay: 0.32s;" data-title="🎁 Sorpresa final" data-message="El mejor regalo: tiempo contigo. Te quiero ❤️">
+          <button class="node-btn" type="button" aria-label="Abrir sorpresa final">🎁</button>
+          <span class="node-label">Sorpresa final</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="giftModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" role="document">
+      <button class="close-btn" id="closeModal" type="button" aria-label="Cerrar regalo">×</button>
+      <p class="modal-kicker">Un vale muy especial</p>
+      <h3 id="modalTitle"></h3>
+      <p id="modalMessage"></p>
+      <div class="modal-footer">
+        <button class="primary-btn small" id="modalAction" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confettiLayer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
